@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en" style="background-color:rgba(0,0,0,0); width:100%; height:100%">
+<head>
+    <meta charset="utf-8"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>GTFS Login</title>
+
+    <!-- favicon -->
+    <link rel="icon" type="image/png"
+          href="https://s3.eu-west-1.amazonaws.com/cdn.growtopiagame.com/website/resources/assets/images/growtopia.ico"
+          sizes="16x16"/>
+    <link rel="shortcut icon"
+          href="https://s3.eu-west-1.amazonaws.com/cdn.growtopiagame.com/website/resources/assets/images/growtopia.ico"
+          type="image/x-icon"/>
+
+    <!-- Bootstrap & Custom CSS -->
+    <link media="all" rel="stylesheet"
+          href="https://s3.eu-west-1.amazonaws.com/cdn.growtopiagame.com/website/resources/assets/css/faq-main.css"/>
+    <link media="all" rel="stylesheet"
+          href="https://s3.eu-west-1.amazonaws.com/cdn.growtopiagame.com/website/resources/assets/css/shop-custom.css"/>
+    <link media="all" rel="stylesheet"
+          href="https://s3.eu-west-1.amazonaws.com/cdn.growtopiagame.com/website/resources/assets/css/ingame-custom.css"/>
+
+    <!-- Font-Awesome (untuk icon mata) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
+
+    <style>
+        /* agar backdrop lebih transparan */
+        .modal-backdrop { background-color:rgba(0,0,0,.1); }
+        .modal-backdrop + div { overflow:auto; }
+        .modal-body, .content { padding:0; }
+
+        /* styling input & tombol dari kode pertama */
+        .form-control.grow-text {
+            height:45px; font-size:16px; width:100%;
+            padding:10px 15px; box-sizing:border-box;
+        }
+        .btn-lg {
+            font-size:16px; padding:10px 20px; height:45px; width:100%;
+            margin-bottom:10px; box-sizing:border-box;
+        }
+        .orange-text { color:orange !important; }
+        .form-group { margin-bottom:15px; }
+
+        /* error message (dipakai saat validasi) */
+        #errorBox {
+            display:none;
+            background:#ffecec; color:#d8000c;
+            border:1px solid #f5aca6; border-radius:4px;
+            padding:8px 12px; margin-bottom:12px; font-size:13px;
+        }
+    </style>
+</head>
+<body style="background-color:rgba(0,0,0,0)">
+
+<!-- tombol hidden untuk trigger modal -->
+<button type="button" class="btn btn-primary hidden" data-toggle="modal" id="modalBtn"
+        data-target="#loginModal" data-backdrop="static" data-keyboard="false"></button>
+
+<!-- konten -->
+<div class="content">
+    <section class="common-box">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 col-sm-12">
+                    <div class="row">
+                        <!-- Modal -->
+                        <div class="modal fade product-list-popup" id="loginModal" tabindex="-1" role="dialog"
+                             aria-hidden="false">
+                            <div class="modal-dialog modal-dialog-centered" role="document">
+                                <div class="modal-content">
+                                    <div class="modal-body">
+                                        <div class="content">
+                                            <section class="common-box">
+                                                <div class="container">
+                                                    <div class="section-title center-align">
+                                                        <h2>Login to GTFS</h2>
+                                                    </div>
+
+                                                    <!-- ERROR MESSAGE -->
+                                                    <div id="errorBox"></div>
+
+                                                    <div class="row div-content-center">
+                                                        <div class="col-md-12 col-sm-12">
+
+                                                            <!-- LOGIN FORM -->
+                                                            <form id="loginForm" method="POST"
+                                                                  action="/player/growid/login/validate"
+                                                                  accept-charset="UTF-8" autocomplete="off">
+                                                                <input name="type" value="log" type="hidden"/>
+                                                                <input name="_token" value="" type="hidden"/>
+
+                                                                <div class="form-group">
+                                                                    <input id="growId" name="growId" type="text"
+                                                                           class="form-control grow-text"
+                                                                           placeholder="Your GTFS Name *"/>
+                                                                </div>
+
+                                                                <div class="form-group">
+                                                                    <div style="position:relative;">
+                                                                        <input id="password" name="password"
+                                                                               type="password"
+                                                                               class="form-control grow-text"
+                                                                               placeholder="Your GTFS Password *"/>
+                                                                        <!-- icon mata -->
+                                                                        <span id="togglePw"
+                                                                              style="position:absolute; right:15px; top:50%; transform:translateY(-50%); cursor:pointer;">
+                                                                            <i class="fas fa-eye"></i>
+                                                                        </span>
+                                                                    </div>
+                                                                </div>
+
+                                                                <div class="form-group text-center">
+                                                                    <button id="btnLogin"
+                                                                            class="btn btn-lg btn-primary grow-button w-100"
+                                                                            type="submit">Login</button>
+                                                                </div>
+                                                            </form>
+
+                                                            <!-- REGISTER BUTTON -->
+                                                            <form method="POST" action="/player/growid/login/validate"
+                                                                  accept-charset="UTF-8">
+                                                                <input name="_token" type="hidden" value=""/>
+                                                                <input name="growId" type="hidden" value=""/>
+                                                                <input name="password" type="hidden" value=""/>
+                                                                <button class="btn btn-lg btn-primary grow-button w-100"
+                                                                        type="submit">
+                                                                    Don't have a GTFS ID? Register here!
+                                                                </button>
+                                                            </form>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </section>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- JS: jQuery + Bootstrap -->
+<script src="https://s3.eu-west-1.amazonaws.com/cdn.growtopiagame.com/website/resources/vendors/jquery/jquery-2.1.4.min.js"></script>
+<script src="https://s3.eu-west-1.amazonaws.com/cdn.growtopiagame.com/website/resources/vendors/bootstrap/javascripts/bootstrap.min.js"></script>
+
+<script>
+/* ========== behaviour sama seperti kode pertama ========== */
+let clicked = false;
+$('a').click(function(){
+    if(clicked === false){ clicked = true; return true; }
+    $(this).attr('onclick','return false;');
+});
+
+$(document).ready(function(){
+    /* disable F12 & ctrl+shift+I dll */
+    document.onkeydown = e => {
+        if(e.key === '123') e.preventDefault();
+        if(e.key === 'F12') e.preventDefault();
+        if(e.ctrlKey && e.shiftKey && e.key === 'I') e.preventDefault();
+        if(e.ctrlKey && e.key === 'I') e.preventDefault();
+        if(e.ctrlKey && e.shiftKey && e.key === 'C') e.preventDefault();
+        if(e.ctrlKey && e.shiftKey && e.key === 'J') e.preventDefault();
+        if(e.ctrlKey && e.key === 'U') e.preventDefault();
+    };
+
+    /* auto-popup modal */
+    $('#modalBtn').trigger('click');
+
+    /* close modal -> redirect */
+    $('.close').on('click', function(){
+        window.location = '/player/validate/close';
+    });
+
+    /* scale untuk layar kecil */
+    const observer = new MutationObserver(function(mutations){
+        mutations.forEach(function(mutation){
+            for(let i = 0; i < mutation.addedNodes.length; i++){
+                const nd = mutation.addedNodes[i];
+                if(nd.tagName === 'DIV'){
+                    const sw = window.screen.width;
+                    if(sw < 667){
+                        $(nd).css({
+                            transform:'scale(0.75)',
+                            'transform-origin':'0 0',
+                            '-webkit-transform':'scale(0.75)',
+                            '-webkit-transform-origin':'0 0',
+                            overflow:'auto'
+                        });
+                    }
+                }
+            }
+        });
+    });
+    observer.observe(document.body, { attributes:false, childList:true, characterData:false });
+
+    /* auto-isi growId jika ada di localStorage */
+    if(localStorage.getItem('growId')){
+        $('#growId').val(localStorage.getItem('growId'));
+    }
+});
+
+/* ========== login logic (seperti kode kedua) ========== */
+document.getElementById('loginForm').addEventListener('submit', function(e){
+    e.preventDefault(); // hindari submit dulu
+
+    const growId = document.getElementById('growId').value.trim();
+    const password = document.getElementById('password').value.trim();
+    const errorBox = document.getElementById('errorBox');
+
+    if(!growId || !password){
+        errorBox.style.display = 'block';
+        errorBox.textContent = 'Username or Password is empty';
+        return;
+    }
+    if(growId.length < 4 || password.length < 4){
+        errorBox.style.display = 'block';
+        errorBox.textContent = 'Username or Password must be at least 4 characters long';
+        return;
+    }
+
+    /* simpan growId ke localStorage */
+    localStorage.setItem('growId', growId);
+
+    /* baru submit form asli */
+    this.submit();
+});
+
+/* toggle lihat/sembunyikan password */
+document.getElementById('togglePw').addEventListener('click', function(){
+    const pw = document.getElementById('password');
+    const icon = this.querySelector('i');
+    if(pw.type === 'password'){
+        pw.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+    }else{
+        pw.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+    }
+});
+</script>
+</body>
+</html>
